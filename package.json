@@ -1,0 +1,44 @@
+{
+  "name": "tutoshrink",
+  "productName": "TutoShrink",
+  "version": "0.1.0",
+  "description": "One-click video compressor for Windows and macOS. Free, open source, no ads, no watermark.",
+  "license": "GPL-3.0-only",
+  "author": {
+    "name": "tutolite",
+    "url": "https://tutolite.com"
+  },
+  "homepage": "https://tutolite.com/tutoshrink",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tutolite/TutoShrink.git"
+  },
+  "private": true,
+  "main": "out/main/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "vue-tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "electron": "^45.6.1",
+    "electron-vite": "^6.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.4.27",
+    "vue-tsc": "^3.4.1"
+  }
+}

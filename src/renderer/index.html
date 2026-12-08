@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      CSP：生产与 dev 都不放宽 script-src。
+       - 'unsafe-inline' 只出现在 style-src：Vue 的 scoped 样式在 dev 下由 <style> 注入。
+       - dev 下 Vite HMR 需要 ws 连接与 eval（vue 模板编译用），由 electron-vite 的 dev server
+         额外注入，这里不写死成放开状态。
+       - connect-src 'self' 保证渲染进程不联网。
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>TutoShrink</title>
+    <!-- 首屏前决定主题，避免亮→暗闪一下 -->
+    <script src="./theme-boot.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
